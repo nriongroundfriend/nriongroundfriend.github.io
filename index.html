@@ -332,14 +332,15 @@ const services = [
   ["Plumber / Electrician Visit Supervision","property","⚒",19,"₹1,499","We call a plumber or electrician, supervise the job at your home and share photos and the bill."]
 ];
 
+const photos=["1560518883-ce09059eeffa", "1554224155-6726b3ff858f", "1450101499163-c8848c66ca85", "1581578731548-c64695cc6952", "1554224154-26032ffc0d07", "1581578731548-c64695cc6952", "1473341304170-971dccb5ac1e", "1560518883-ce09059eeffa", "1600585154340-be6161a56a0c", "1600596542815-ffad4c1539a9", "1560518883-ce09059eeffa", "1449965408869-eaa3f722e40d", "1523050854058-8df90110c9f1", "1589829545856-d10d557cf95f", "1519741497674-611481863552", "1587293852726-70cdb56c2866", "1501167786227-4cba60f6d58f", "1554224155-8d04cb21cd6c", "1611974789855-9c2a0a7236a3", "1500382017468-9049fed747ef", "1587854692152-cbe660dbde88", "1542838132-92c53300491e", "1576091160399-112ba8d25d1d", "1512941937669-90a1b58e7e9c", "1549465220-1a8b9238cd48", "1436491865332-7a61a109cc05", "1568667256549-094345857637", "1582139329536-e7284fece509", "1587293852726-70cdb56c2866", "1473341304170-971dccb5ac1e", "1621905251189-08b45d6a269e"];
 const grid = document.getElementById('serviceGrid');
 function render(filter){
   grid.innerHTML = services
     .filter(s => filter === 'all' || s[1] === filter)
-    .map(s => {
+    .map((s,i) => {
       const msg = encodeURIComponent("Hello NRI On Ground Friend, I want this service: " + s[0] + " ($" + s[3] + "). Please confirm details.");
       return `<article class="svc">
-        <div class="icon" aria-hidden="true">${s[2]}</div>
+        <img src="https://images.unsplash.com/photo-${photos[services.indexOf(s)]}?w=800" style="width:100%;height:180px;object-fit:cover;border-radius:12px;margin-bottom:12px" alt="${s[0]}"><div class="icon" aria-hidden="true">${s[2]}</div>
         <h4>${s[0]}</h4>
         <p>${s[5]}</p>
         <div class="price-row">
